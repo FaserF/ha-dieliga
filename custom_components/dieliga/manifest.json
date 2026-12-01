@@ -1,6 +1,10 @@
 {
   "domain": "dieliga",
   "name": "die Liga",
+  "categories": [
+    "health_wellbeing",
+    "news_social_media"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -8,6 +12,6 @@
   "documentation": "https://github.com/FaserF/ha-dieliga#readme",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-dieliga/issues",
-  "version": "1.1.5-dev0",
-  "quality_scale": "platinum"
+  "quality_scale": "platinum",
+  "version": "1.1.5-dev0"
 }

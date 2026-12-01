@@ -12,8 +12,10 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 
 <div align="center">
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+<!-- ha-marketplace:exclude-end -->
 
 </div>
 
@@ -35,12 +37,13 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 - **Schedule**: Track upcoming games and season progress (percentage of completed games).
 - **Notifications**: Get alerts for rank changes and game reminders via Home Assistant automations.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### 1. Using HACS (Recommended)
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dieliga/latest/dieliga.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dieliga/releases)
 
-1.  Open **HACS** in your Home Assistant instance.
+1.  Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2.  Click the three dots in the top right corner and select **Custom repositories**.
 3.  Add Repository: `https://github.com/FaserF/ha-dieliga`
 4.  Category: **Integration**
@@ -55,6 +58,7 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 2.  Extract the ZIP file.
 3.  Copy the `custom_components/dieliga` folder to your `<config>/custom_components/` directory.
 4.  Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 
