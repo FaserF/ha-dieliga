@@ -71,7 +71,7 @@ class DieligaScoreboardSensor(DieligaCoordinatorEntity, SensorEntity):
     @property
     def native_value(self) -> str | int | None:
         """Return the state of the sensor."""
-        data = self.coordinator.data.get("scoreboard")
+        data = (self.coordinator.data or {}).get("scoreboard")
         if not data:
             return None
 
@@ -86,7 +86,7 @@ class DieligaScoreboardSensor(DieligaCoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict:
         """Return the state attributes."""
-        data = self.coordinator.data.get("scoreboard")
+        data = (self.coordinator.data or {}).get("scoreboard")
         if not data:
             return {}
 
@@ -120,7 +120,7 @@ class DieligaScheduleSensor(DieligaCoordinatorEntity, SensorEntity):
     @property
     def native_value(self) -> str | None:
         """Return the state of the sensor."""
-        data = self.coordinator.data.get("schedule")
+        data = (self.coordinator.data or {}).get("schedule")
         if not data:
             return None
 
@@ -159,13 +159,13 @@ class DieligaScheduleSensor(DieligaCoordinatorEntity, SensorEntity):
             return f"{(completed_games / total_games) * 100:.0f}"
 
         # If no games for this team, return league name or Unknown
-        scoreboard_data = self.coordinator.data.get("scoreboard")
+        scoreboard_data = (self.coordinator.data or {}).get("scoreboard")
         return scoreboard_data.get("league") if scoreboard_data else "Unknown"
 
     @property
     def extra_state_attributes(self) -> dict:
         """Return the state attributes."""
-        data = self.coordinator.data.get("schedule")
+        data = (self.coordinator.data or {}).get("schedule")
         if not data:
             return {}
 

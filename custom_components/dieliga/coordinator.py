@@ -38,29 +38,38 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
             update_interval=update_interval,
         )
 
+    async def async_load_cache(self) -> bool:
+        """Load cached data on startup; return True if cache is still fresh."""
+        from homeassistant.util import dt as dt_util
+
+        try:
+            cached = await self._store.async_load()
+            if cached and isinstance(cached, dict):
+                data = cached.get("data")
+                ts_str = cached.get("timestamp")
+                if data:
+                    self.async_set_updated_data(data)
+                    if ts_str:
+                        ts = dt_util.parse_datetime(ts_str)
+                        if ts and (dt_util.now() - ts) < self.update_interval:
+                            _LOGGER.info(
+                                "Reusing fresh cached dieLiga data on boot for league %s",
+                                self.liga_id,
+                            )
+                            return True
+                    _LOGGER.info(
+                        "Loaded stale dieLiga cache on boot for league %s; refreshing in background",
+                        self.liga_id,
+                    )
+        except Exception as err:
+            _LOGGER.debug("Could not load dieLiga storage cache: %s", err)
+        return False
+
     async def _async_update_data(self):
         """Fetch data from API endpoint concurrently."""
         import asyncio
 
         from homeassistant.util import dt as dt_util
-
-        # Check stored cache on initial startup
-        if self.data is None:
-            try:
-                cached = await self._store.async_load()
-                if cached and isinstance(cached, dict):
-                    data = cached.get("data")
-                    ts_str = cached.get("timestamp")
-                    if data and ts_str:
-                        ts = dt_util.parse_datetime(ts_str)
-                        if ts and (dt_util.now() - ts) < self.update_interval:
-                            _LOGGER.info(
-                                "Reusing cached dieLiga data on boot for league %s",
-                                self.liga_id,
-                            )
-                            return data
-            except Exception as err:
-                _LOGGER.debug("Could not load dieLiga storage cache: %s", err)
 
         try:
             scoreboard, schedule = await asyncio.gather(
