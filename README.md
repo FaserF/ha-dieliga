@@ -28,8 +28,8 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
+
 ## Features ✨
 
 - **Modern Architecture**: Uses `DataUpdateCoordinator` for efficient API polling.
@@ -41,6 +41,7 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 ## Installation 🛠️
 
 ### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
+
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dieliga/latest/dieliga.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dieliga/releases)
 
 1.  Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
@@ -115,6 +116,7 @@ action:
     message: >
       Your team is now in position {{ states('sensor.dieliga_scoreboard_myteam') }}.
 ```
+
 </details>
 
 <details>
@@ -148,6 +150,7 @@ action:
     message: >
       Reminder: You play against {{ state_attr('sensor.dieliga_schedule_myteam', 'games')[0].team_a_name if state_attr('sensor.dieliga_schedule_myteam', 'games')[0].team_b_name == 'My Team Name' else state_attr('sensor.dieliga_schedule_myteam', 'games')[0].team_b_name }} tomorrow!
 ```
+
 </details>
 
 <details>
@@ -176,6 +179,7 @@ action:
         Result for {{ last_game.team_a_name }} vs {{ last_game.team_b_name }}:
         {{ last_game.team_a_sets }} : {{ last_game.team_b_sets }} sets.
 ```
+
 </details>
 
 <details>
@@ -194,6 +198,7 @@ content: >
   | {{ game.date }} | {{ game.team_b_name if game.team_a_name == 'My Team Name' else game.team_a_name }} | {{ game.time }} |
   {% endfor %}
 ```
+
 </details>
 
 ## Bug Reporting 🐛
@@ -209,6 +214,7 @@ logger:
 ## Developers 💻
 
 Tests can be run using `pytest`:
+
 ```bash
 pip install pytest pytest-homeassistant-custom-component
 pytest
