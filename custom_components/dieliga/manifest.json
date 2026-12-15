@@ -2,15 +2,13 @@
   "domain": "dieliga",
   "name": "die Liga",
   "categories": [
+    "health_wellbeing",
     "news_social_media"
   ],
   "codeowners": [
     "@FaserF"
   ],
   "config_flow": true,
-  "connectivity": [
-    "cloud"
-  ],
   "documentation": "https://github.com/FaserF/ha-dieliga#readme",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-dieliga/issues",

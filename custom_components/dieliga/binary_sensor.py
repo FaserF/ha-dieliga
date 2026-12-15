@@ -49,7 +49,7 @@ class DieligaMatchTodayBinarySensor(DieligaCoordinatorEntity, BinarySensorEntity
     @property
     def is_on(self) -> bool:
         """Return true if a match is scheduled for today."""
-        data = self.coordinator.data.get("schedule")
+        data = (self.coordinator.data or {}).get("schedule")
         if not data or not self._team_name:
             return False
 

@@ -64,7 +64,7 @@ class DieligaCalendarEntity(DieligaCoordinatorEntity, CalendarEntity):
 
     def _update_events(self) -> None:
         """Update the internal list of calendar events."""
-        data = self.coordinator.data.get("schedule")
+        data = (self.coordinator.data or {}).get("schedule")
         if not data:
             self._events = []
             return
@@ -106,9 +106,9 @@ class DieligaCalendarEntity(DieligaCoordinatorEntity, CalendarEntity):
                     start=start_dt,
                     end=end_dt,
                     description=f"Match number: {game['game_number']}. Status: {game['state']}",
-                    location=self.coordinator.data.get("scoreboard", {}).get(
-                        "region", "Unknown"
-                    ),
+                    location=(self.coordinator.data or {})
+                    .get("scoreboard", {})
+                    .get("region", "Unknown"),
                 )
                 events.append(event)
             except ValueError:

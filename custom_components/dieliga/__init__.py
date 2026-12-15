@@ -35,7 +35,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass, client, liga_id, update_interval=timedelta(hours=refresh_time)
     )
 
-    await coordinator.async_config_entry_first_refresh()
+    has_fresh_cache = await coordinator.async_load_cache()
 
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = coordinator
@@ -50,6 +50,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.debug("Diagnostics platform not found or failed to import")
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    if not has_fresh_cache:
+        entry.async_create_background_task(
+            hass,
+            coordinator.async_refresh(),
+            f"{DOMAIN}_first_refresh_{entry.entry_id}",
+        )
 
     # Add listener to handle options updates
     entry.async_on_unload(entry.add_update_listener(async_update_options))
