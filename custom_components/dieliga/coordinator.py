@@ -7,7 +7,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
-    UpdateFailedUnreachable,
+    UpdateFailed,
 )
 
 from .api import DieligaApiClient
@@ -54,7 +54,11 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
                     self.async_set_updated_data(data)
                     if ts_str:
                         ts = dt_util.parse_datetime(ts_str)
-                        if ts and (dt_util.now() - ts) < self.update_interval:
+                        if (
+                            ts
+                            and self.update_interval is not None
+                            and (dt_util.now() - ts) < self.update_interval
+                        ):
                             _LOGGER.info(
                                 "Reusing fresh cached dieLiga data on boot for league %s",
                                 self.liga_id,
@@ -91,4 +95,4 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
                 _LOGGER.debug("Could not save dieLiga cache to store: %s", err)
             return res
         except Exception as err:
-            raise UpdateFailedUnreachable(f"Error communicating with API: {err}") from err
+            raise UpdateFailed(f"Error communicating with API: {err}") from err
