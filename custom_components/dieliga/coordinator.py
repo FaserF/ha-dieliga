@@ -5,7 +5,10 @@ from datetime import timedelta
 from typing import Any
 
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailedUnreachable,
+)
 
 from .api import DieligaApiClient
 from .const import DOMAIN
@@ -79,4 +82,4 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
                 _LOGGER.debug("Could not save dieLiga cache to store: %s", err)
             return res
         except Exception as err:
-            raise UpdateFailed(f"Error communicating with API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with API: {err}") from err
