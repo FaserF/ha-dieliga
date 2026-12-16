@@ -28,6 +28,9 @@
     },
     "abort": {
       "already_configured": "This service is already configured."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   }
 }
