@@ -9,6 +9,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import DieligaApiClient
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_LIGA_ID,
     CONF_REFRESH_TIME,
@@ -20,7 +21,7 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for dieliga integration."""
 
     VERSION = 3
@@ -46,7 +47,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
             else:
                 _LOGGER.debug("Validated dieliga integration with liga_id: %s", liga_id)
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title=f"dieLiga {liga_id}", data=user_input
                 )
 
@@ -73,7 +74,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return OptionsFlowHandler(config_entry)
 
 
-class OptionsFlowHandler(config_entries.OptionsFlow):
+class OptionsFlowHandler(BaseOptionsFlow):
     """Handle the options flow."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry):
