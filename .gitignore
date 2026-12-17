@@ -5,3 +5,5 @@ github_conf/
 test_output.txt
 /custom_components/__pycache__
 /custom_components/dieliga/__pycache__
+node_modules/
+frontend/node_modules/
