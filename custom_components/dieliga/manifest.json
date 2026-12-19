@@ -12,7 +12,7 @@
   "connectivity": [
     "cloud"
   ],
-  "documentation": "https://github.com/FaserF/ha-dieliga#readme",
+  "documentation": "https://faserf.github.io/ha-dieliga/",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-dieliga/issues",
   "quality_scale": "platinum",
