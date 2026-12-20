@@ -40,22 +40,6 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-<!-- ha-marketplace:exclude-start -->
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-<!-- ha-marketplace:exclude-end -->
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -73,34 +57,11 @@ The `dieliga` sensor provides information about your sports league from [DieLiga
 - **Notifications**: Get alerts for rank changes and game reminders via Home Assistant automations.
 
 <!-- ha-marketplace:exclude-start -->
-## Installation 🛠️
-
-### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dieliga/latest/dieliga.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dieliga/releases)
-
-1.  Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
-2.  Click the three dots in the top right corner and select **Custom repositories**.
-3.  Add Repository: `https://github.com/FaserF/ha-dieliga`
-4.  Category: **Integration**
-5.  Click **Add**.
-6.  Search for "die Liga" and click **Download**.
-
-
-### 2. Manual Installation
-
-1.  Download the latest [Release](https://github.com/FaserF/ha-dieliga/releases/latest).
-2.  Extract the ZIP file.
-3.  Copy the `custom_components/dieliga` folder to your `<config>/custom_components/` directory.
-4.  Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## Configuration ⚙️
 
 1.  Go to **Settings** -> **Devices & Services**.
 2.  Click **Add Integration**.
 3.  Search for **"die Liga"**.
-
 
 ### Configuration Variables
 
@@ -282,7 +243,7 @@ pytest
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
