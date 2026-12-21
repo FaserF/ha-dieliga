@@ -24,7 +24,7 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
         hass: HomeAssistant,
         client: DieligaApiClient,
         liga_id: str,
-        update_interval=timedelta(hours=12),
+        update_interval: Any = timedelta(hours=12),
     ) -> None:
         """Initialize."""
         self.client = client
@@ -72,7 +72,7 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.debug("Could not load dieLiga storage cache: %s", err)
         return False
 
-    async def _async_update_data(self):
+    async def _async_update_data(self) -> Any:
         """Fetch data from API endpoint concurrently."""
         import asyncio
 

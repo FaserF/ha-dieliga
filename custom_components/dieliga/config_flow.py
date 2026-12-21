@@ -1,4 +1,5 @@
 import logging
+from typing import Any
 
 try:
     import probatio as vol
@@ -26,7 +27,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
 
     VERSION = 3
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         """Handle the user input for the config flow."""
         errors = {}
 
@@ -82,7 +83,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
         super().__init__()
         self._config_entry = config_entry
 
-    async def async_step_init(self, user_input=None):
+    async def async_step_init(self, user_input: Any = None) -> Any:
         """Handle options flow."""
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
