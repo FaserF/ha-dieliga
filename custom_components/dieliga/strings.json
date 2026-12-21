@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Set up dieLiga Scoreboard & Team Monitor",
-        "description": "Monitor your team's league ranking and match results.",
+        "description": "{start_banner}\n\nMonitor your team's league ranking and match results.",
         "data": {
           "base_url": "Input the base URL from the dieLiga instance to track (e.g. from the browser address bar, no trailing slash).",
           "liga_id": "Input your liga ID that should be tracked. This ID changes every new season. You can find the ID by opening Schedule & Table in your browser and copying the 4/5 digit ID from there.",
@@ -14,7 +14,7 @@
       },
       "privacy": {
         "title": "Data Processing & Privacy",
-        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
@@ -24,13 +24,25 @@
       "privacy_required": "Please confirm the data processing notice to continue.",
       "cannot_connect": "Failed to connect. Please check host, network, or service availability.",
       "invalid_auth": "Invalid authentication credentials.",
-      "unknown": "Unexpected error occurred."
+      "unknown": "Unexpected error occurred.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
-      "already_configured": "This service is already configured."
+      "already_configured": "This service is already configured.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {
