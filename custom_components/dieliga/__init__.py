@@ -62,8 +62,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Add listener to handle options updates
     entry.async_on_unload(entry.add_update_listener(async_update_options))
 
-    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
-    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
+    show_sidebar = bool(entry.options.get("show_in_sidebar", False))
+    entry.async_on_unload(
+        await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
+    )
     return True
 
 
