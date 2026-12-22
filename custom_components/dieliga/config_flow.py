@@ -42,6 +42,8 @@ def parse_dieliga_url(base_url: str, liga_id: Any) -> tuple[str, str]:
     raw = str(base_url or "").strip()
     if m := _LIGA_URL_RE.search(raw):
         return m.group(1).rstrip("/"), m.group(2)
+    if isinstance(liga_id, (int, float)) and float(liga_id).is_integer():
+        return raw.rstrip("/"), str(int(liga_id))
     return raw.rstrip("/"), str(liga_id).strip()
 
 

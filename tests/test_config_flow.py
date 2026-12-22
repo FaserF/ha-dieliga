@@ -47,7 +47,7 @@ async def test_flow_user_success(hass, aioclient_mock):
             result2["flow_id"], {"privacy_accepted": True}
         )
     assert result2["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
-    assert result2["title"] == "dieLiga 1234"
+    assert result2["title"] == "Test — Team 1"
     assert result2["data"] == {
         "base_url": "https://www.ost.volleyball-freizeit.de",
         "liga_id": 1234,
