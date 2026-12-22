@@ -38,6 +38,10 @@ async def test_flow_user_success(hass, aioclient_mock):
             },
         )
 
+    if result2.get("step_id") == "team":
+        result2 = await hass.config_entries.flow.async_configure(
+            result2["flow_id"], {"team_name": "Team 1"}
+        )
     if result2.get("step_id") == "privacy":
         result2 = await hass.config_entries.flow.async_configure(
             result2["flow_id"], {"privacy_accepted": True}
