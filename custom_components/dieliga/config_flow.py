@@ -32,7 +32,9 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
-_LIGA_URL_RE = re.compile(r"^(https?://[^/]+).*?/(?:summary|schedule|liga|table)/(\d+)", re.I)
+_LIGA_URL_RE = re.compile(
+    r"^(https?://[^/]+).*?/(?:summary|schedule|liga|table)/(\d+)", re.I
+)
 
 
 def parse_dieliga_url(base_url: str, liga_id: Any) -> tuple[str, str]:
@@ -74,7 +76,9 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
             else:
                 self._base_url = base_url
                 self._liga_id = liga_id
-                self._league_name = str(scoreboard.get("league") or f"dieLiga {liga_id}")
+                self._league_name = str(
+                    scoreboard.get("league") or f"dieLiga {liga_id}"
+                )
                 self._teams = [
                     str(t.get("name", "")).strip()
                     for t in (scoreboard.get("teams") or [])
@@ -83,15 +87,23 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
                 preset_team = str(user_input.get(CONF_TEAM_NAME) or "").strip()
                 if preset_team or not self._teams:
                     return await self.async_finish_with_privacy(
-                        title=f"{self._league_name} — {preset_team}" if preset_team else self._league_name,
-                        data={CONF_URL: base_url, CONF_LIGA_ID: int(liga_id), CONF_TEAM_NAME: preset_team},
+                        title=f"{self._league_name} — {preset_team}"
+                        if preset_team
+                        else self._league_name,
+                        data={
+                            CONF_URL: base_url,
+                            CONF_LIGA_ID: int(liga_id),
+                            CONF_TEAM_NAME: preset_team,
+                        },
                     )
                 return await self.async_step_team()
 
         data_schema = vol.Schema(
             {
                 vol.Required(CONF_URL, default=self._base_url): build_url_selector(),
-                vol.Required(CONF_LIGA_ID, default=1234): build_number_selector(1, 999999),
+                vol.Required(CONF_LIGA_ID, default=1234): build_number_selector(
+                    1, 999999
+                ),
                 vol.Optional(CONF_TEAM_NAME): build_text_selector(),
             }
         )
@@ -114,7 +126,11 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="team",
             data_schema=vol.Schema(
-                {vol.Optional(CONF_TEAM_NAME, default=self._teams[0] if self._teams else ""): build_select_selector(options)}
+                {
+                    vol.Optional(
+                        CONF_TEAM_NAME, default=self._teams[0] if self._teams else ""
+                    ): build_select_selector(options)
+                }
             ),
             description_placeholders={"league": self._league_name},
         )
@@ -135,9 +151,15 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):
             )
         schema = vol.Schema(
             {
-                vol.Required(CONF_URL, default=entry.data.get(CONF_URL, self._base_url)): build_url_selector(),
-                vol.Required(CONF_LIGA_ID, default=int(entry.data.get(CONF_LIGA_ID, 1234))): build_number_selector(1, 999999),
-                vol.Optional(CONF_TEAM_NAME, default=entry.data.get(CONF_TEAM_NAME, "")): build_text_selector(),
+                vol.Required(
+                    CONF_URL, default=entry.data.get(CONF_URL, self._base_url)
+                ): build_url_selector(),
+                vol.Required(
+                    CONF_LIGA_ID, default=int(entry.data.get(CONF_LIGA_ID, 1234))
+                ): build_number_selector(1, 999999),
+                vol.Optional(
+                    CONF_TEAM_NAME, default=entry.data.get(CONF_TEAM_NAME, "")
+                ): build_text_selector(),
             }
         )
         return self.async_show_form(step_id="reconfigure", data_schema=schema)
