@@ -1,0 +1,10 @@
+line_limit:
+  exclude:
+  - path: custom_components/dieliga/static/panel/dieliga-panel.js
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/dieliga/config_flow_introspection.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/dieliga/config_flow_helpers.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/dieliga/config_flow_base.py
+    reason: legacy pre-v8 file pending modular split
