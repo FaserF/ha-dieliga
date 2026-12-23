@@ -59,5 +59,16 @@
         }
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "dieLiga konfigurieren",
+        "data": {
+          "refresh_time": "Aktualisierungsintervall (Stunden)",
+          "team_name": "Teamname"
+        }
+      }
+    }
   }
 }
