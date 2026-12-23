@@ -59,6 +59,9 @@ else:
     for _sym in _cf_helpers.__all__:
         globals()[_sym] = getattr(_cf_helpers, _sym)
 
+if TYPE_CHECKING:
+    from .config_flow_helpers import *  # noqa: F403
+
 _LOGGER = logging.getLogger(__name__)
 type NextStep = Callable[[], Any]
 if TYPE_CHECKING:
@@ -67,7 +70,6 @@ else:
     _OPTIONS_FLOW_BASE = getattr(
         config_entries, "OptionsFlowWithReload", config_entries.OptionsFlow
     )
-
 
 if __package__:
     from .config_flow_progress import ProgressFlowMixin, _finish, _invoke_next_step
