@@ -66,6 +66,8 @@ Homeassistant integration for "dieLiga" based ranking sites (`v1.1.5-dev0`)
 | `team_name` | `config:user, options:init` | `string/auto` | Input the name of your team. Spelled exactly as it appears in the dieliga. |
 | `refresh_time` | `config:user, options:init` | `string/auto` | Input the refresh interval in hours. |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
 
