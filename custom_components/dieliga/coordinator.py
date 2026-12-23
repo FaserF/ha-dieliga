@@ -101,7 +101,5 @@ class DieligaDataUpdateCoordinator(DataUpdateCoordinator):
 
             detail = f"{type(err).__name__}: {err}" if str(err) else type(err).__name__
             if isinstance(err, (TimeoutError, aiohttp.ClientError)):
-                raise UpdateFailedUnreachable(
-                    f"dieLiga unreachable: {detail}"
-                ) from err
+                raise UpdateFailedUnreachable(f"dieLiga unreachable: {detail}") from err
             raise UpdateFailed(f"Error communicating with API: {detail}") from err
