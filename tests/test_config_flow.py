@@ -1,9 +1,10 @@
 """Tests for dieLiga config flow."""
 
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant import config_entries, data_entry_flow
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.dieliga.const import DOMAIN
 
@@ -76,3 +77,31 @@ async def test_flow_user_cannot_connect(hass, aioclient_mock):
 
     assert result2["type"] == data_entry_flow.FlowResultType.FORM
     assert result2["errors"] == {"base": "cannot_connect"}
+
+
+@pytest.mark.asyncio
+async def test_setup_and_unload_entry(hass, aioclient_mock):
+    """Test setting up and cleanly unloading a config entry."""
+    url = "https://www.ost.volleyball-freizeit.de/schedule/summary/1234?output=xml"
+    aioclient_mock.get(url, text="<results><league>Test</league></results>")
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            "base_url": "https://www.ost.volleyball-freizeit.de",
+            "liga_id": 1234,
+            "team_name": "Team 1",
+        },
+    )
+    entry.add_to_hass(hass)
+
+    with patch(
+        "custom_components.dieliga.async_setup_frontend",
+        new=AsyncMock(return_value=lambda: None),
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert entry.state is config_entries.ConfigEntryState.LOADED
+
+        assert await hass.config_entries.async_unload(entry.entry_id)
+        await hass.async_block_till_done()
+        assert entry.state is config_entries.ConfigEntryState.NOT_LOADED
