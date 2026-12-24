@@ -84,6 +84,14 @@ async def test_setup_and_unload_entry(hass, aioclient_mock):
     """Test setting up and cleanly unloading a config entry."""
     url = "https://www.ost.volleyball-freizeit.de/schedule/summary/1234?output=xml"
     aioclient_mock.get(url, text="<results><league>Test</league></results>")
+    aioclient_mock.get(
+        "https://www.ost.volleyball-freizeit.de/schedule/schedule/1234?output=xml",
+        text="<results><day_of_play></day_of_play></results>",
+    )
+    aioclient_mock.get(
+        "https://api.github.com/repos/FaserF/ha-dieliga/releases?per_page=30",
+        json=[],
+    )
     entry = MockConfigEntry(
         domain=DOMAIN,
         data={
