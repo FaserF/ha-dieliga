@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "calendar": {
+      "schedule": {
+        "default": "mdi:calendar-month"
+      }
+    },
+    "sensor": {
+      "standings": {
+        "default": "mdi:trophy-outline"
+      },
+      "next_match": {
+        "default": "mdi:calendar-clock"
+      },
+      "last_match": {
+        "default": "mdi:scoreboard-outline"
+      }
+    }
+  }
+}
