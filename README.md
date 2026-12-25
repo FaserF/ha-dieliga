@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=die%20Liga&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20integration%20for%20%22dieLiga%22%20based%20ranking%20sites&descAlignY=68&descSize=18" alt="die Liga Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-dieliga" alt="die Liga Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # die Liga
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-dieliga/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-dieliga/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-dieliga/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-dieliga/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dieliga/latest/dieliga.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dieliga/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-dieliga?style=flat-square)](https://github.com/FaserF/ha-dieliga/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-dieliga.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ Homeassistant integration for "dieLiga" based ranking sites
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-dieliga/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-dieliga/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-dieliga/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-dieliga/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
