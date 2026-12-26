@@ -9,6 +9,35 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 
+TO_REDACT: set[str] = {
+    "entry_id",
+    "api_key",
+    "token",
+    "password",
+    "secret",
+    "email",
+    "username",
+    "host",
+    "url",
+    "ip",
+    "ip_address",
+    "phone",
+}
+ISSUE_KEYS_TO_REDACT: set[str] = {
+    "api_key",
+    "token",
+    "password",
+    "secret",
+    "email",
+    "username",
+    "host",
+    "url",
+    "ip",
+    "ip_address",
+    "phone",
+}
+
+
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
@@ -19,15 +48,11 @@ async def async_get_config_entry_diagnostics(
 
     coordinator = hass.data[DOMAIN][entry.entry_id]
 
-    to_redact = {
-        "entry_id",
-    }
-
     diagnostics_data = {
-        "config_entry": async_redact_data(entry.as_dict(), to_redact),
+        "config_entry": async_redact_data(entry.as_dict(), TO_REDACT),
         "coordinator_data": {
             "liga_id": coordinator.liga_id,
-            "data": coordinator.data,
+            "data": async_redact_data(coordinator.data, TO_REDACT),
         },
     }
 
