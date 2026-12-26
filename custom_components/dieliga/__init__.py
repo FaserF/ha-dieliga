@@ -1,3 +1,4 @@
+from .pii_migration import async_sanitize_entry_and_registry
 import importlib
 import logging
 from datetime import timedelta
