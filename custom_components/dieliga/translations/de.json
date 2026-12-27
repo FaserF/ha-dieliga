@@ -10,6 +10,12 @@
           "liga_id": "Gib die Liga-ID ein, die überwacht werden soll. Diese ID ändert sich mit jeder neuen Saison. Du kannst die ID finden, indem du 'Spielplan & Tabelle' in deinem Browser öffnest und die 4/5-stellige ID von dort kopierst.",
           "team_name": "Gib den Namen deines Teams ein. Genau so geschrieben, wie er in der dieLiga erscheint.",
           "refresh_time": "Gib das Aktualisierungsintervall in Stunden ein."
+        },
+        "data_description": {
+          "base_url": "Basis-URL deiner dieLiga-Instanz ohne Schrägstrich am Ende.",
+          "liga_id": "Numerische Liga-ID aus der URL von Spielplan & Tabelle (ändert sich jede Saison).",
+          "team_name": "Exakter Teamname, genau wie er in dieLiga angezeigt wird.",
+          "refresh_time": "Stunden zwischen Spielplan- und Tabellen-Aktualisierungen."
         }
       },
       "privacy": {
@@ -19,6 +25,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du verstehst, wie diese Integration Daten lokal und mit dem konfigurierten Dienst verarbeitet.",
+          "sentinel_issues_opt_in": "Optional: sendet bereinigte Fehler- und Diagnoseberichte an HA Sentinel, um Bugs früh zu erkennen.",
+          "sentinel_analytics_opt_in": "Optional: sendet anonyme, aggregierte Nutzungszähler an HA Sentinel (ohne personenbezogene Daten)."
         }
       }
     },
@@ -74,8 +85,15 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token zur Erhöhung des API-Rate-Limits für Update-Prüfungen."
             }
           }
+        },
+        "data_description": {
+          "team_name": "Exakter Teamname, genau wie er in dieLiga angezeigt wird.",
+          "refresh_time": "Stunden zwischen Spielplan- und Tabellen-Aktualisierungen."
         }
       }
     }

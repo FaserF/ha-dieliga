@@ -1,3 +1,4 @@
+import contextlib
 import logging
 from datetime import datetime
 
@@ -143,14 +144,12 @@ class DieligaScheduleSensor(DieligaCoordinatorEntity, SensorEntity):
                         else game["date"]
                     )
                     if game_date_str not in ("-", "", "Unknown", "?"):
-                        try:
+                        with contextlib.suppress(ValueError):
                             game_date = dt_util.as_local(
                                 datetime.strptime(game_date_str, "%Y-%m-%d")  # noqa: DTZ007
                             )
                             if game_date < dt_util.now():
                                 completed_games += 1
-                        except ValueError:
-                            pass
         else:
             total_games = data.get("total_games", 0)
             completed_games = data.get("completed_games", 0)
@@ -197,11 +196,9 @@ class DieligaScheduleSensor(DieligaCoordinatorEntity, SensorEntity):
             else game["date"]
         )
         if game_date_str not in ("-", "", "Unknown", "?"):
-            try:
+            with contextlib.suppress(ValueError):
                 game_date = dt_util.as_local(
                     datetime.strptime(game_date_str, "%Y-%m-%d")  # noqa: DTZ007
                 )
                 return game_date < dt_util.now()
-            except ValueError:
-                pass
         return False

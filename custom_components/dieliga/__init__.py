@@ -1,4 +1,3 @@
-from .pii_migration import async_sanitize_entry_and_registry
 import importlib
 import logging
 from datetime import timedelta
@@ -12,6 +11,7 @@ from .api import DieligaApiClient
 from .const import CONF_LIGA_ID, CONF_REFRESH_TIME, CONF_URL, DOMAIN
 from .coordinator import DieligaDataUpdateCoordinator
 from .frontend import async_setup_frontend
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -20,6 +20,7 @@ PLATFORMS = ["sensor", "binary_sensor", "calendar", Platform.UPDATE]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up dieLiga from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "dieLiga")
     _LOGGER.debug("Setting up dieLiga entry with entry_id: %s", entry.entry_id)
 
     if entry.unique_id is not None and not isinstance(entry.unique_id, str):
